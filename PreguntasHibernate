@@ -1,0 +1,29 @@
+-- Preguntas Sesion 1 Hibernate
+
+-- 1.- ¿Que trabajo que hacias manualmente en JDBC asume ahora Hibernate?
+
+Hiberante genera el SQL, convierte las filas del ResultSet en objetos Java y
+viceversa, y gestiona las transacciones y las relaciones entre las tablas.
+
+No escribes a mano el PreparedStatement ni recorres el ResultSet campo a campo
+
+-- 2.- ¿Que diferencia hay entre JPA e Hibernate? ¿Por que sigue siendo necesario
+el driver JDBC?
+
+JPA es un estandar que define anotaciones e interfaces, mientras que Hibernate es
+quien las implementa.
+
+El driver JDBC sigue siendo necesario porque Hibernate no "trabaja" directamente
+con PostgreSQL. Se emplea por debajo JDBC para conectarse y ejecutar el SQL.
+
+-- 3.- ¿Por que compartimos EntityManagerFactory pero no mantenemos un unico
+EntityManager para toda la aplicacion?
+
+El EntityManagerFactory es costoso de crear pero es sencillo de compartir, por eso se
+hace una unica vez. El EntityManager es ligero y no es seguro compartirlos, por eso
+se crea uno para cada operacion.
+
+-- 4.- ¿Qué significa que una entidad este gestionada por un EntityManager?
+
+Que el EntityManager las esta vigilando. Si realizas cambios en ella, se guarda en la
+BBDD al hacer el commit, sin escribir un update.
