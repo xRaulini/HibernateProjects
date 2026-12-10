@@ -5,7 +5,7 @@ import jakarta.persistence.*;
 import java.math.BigDecimal;
 
 @Entity
-@Table(name = "cuenta_prueba")
+@Table(name = "cuentas_prueba")
 
 public class CuentaPrueba {
     @Id

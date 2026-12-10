@@ -1,5 +1,10 @@
-# HibernateProjects
+## JDBC frente a EntityTransaction
 
-Este repositorio contendra todos los proyectos del RA3 - Hibernate de Acceso a Datos del curso 2026/27 de 2ºDAM
+En JDBC la transacción se controla con la Connection: se pone
+setAutoCommit(false) y después commit() o rollback().
 
-Raúl Gómez Barberio 2ºDAM
+En JPA se usa EntityTransaction, que se obtiene del EntityManager:
+begin(), commit() y rollback().
+
+La idea es la misma (todo o nada), pero en JDBC escribía el SQL a mano
+y con Hibernate basta con modificar los objetos: él genera los UPDATE.
